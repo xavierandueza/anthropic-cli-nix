@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - name: Run checks
+        run: nix flake check --print-build-logs
+      - name: Build
+        run: nix build --print-build-logs
+      - name: Run ant
+        run: nix run . -- --version
+      - name: Verify code signature
+        if: runner.os == 'macOS'
+        run: codesign --verify --strict --verbose=2 ./result/bin/ant

@@ -1,0 +1,17 @@
+{
+  "version": "2.24.0",
+  "platforms": {
+    "x86_64-linux": {
+      "asset": "linux_amd64.tar.gz",
+      "hash": "sha256-odPIO4+d4y+3lGFGFsp1xuYaOp2s1AMlb2ZtwXTeKg0="
+    },
+    "aarch64-linux": {
+      "asset": "linux_arm64.tar.gz",
+      "hash": "sha256-XjY4ofqwC4Xy4yPjnVr5BzO8RyU4ocmkI1Ibuv+gT0I="
+    },
+    "aarch64-darwin": {
+      "asset": "macos_arm64.zip",
+      "hash": "sha256-l4Xj2daU9K2HYbQ46u+TQNf3qa6u1iCTzRIFmboONv4="
+    }
+  }
+}
